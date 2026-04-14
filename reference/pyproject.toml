@@ -5,7 +5,7 @@ description = "Kinematic-aware flight trajectory compression for aviation"
 readme = {file = "../README.md", content-type = "text/markdown"}
 requires-python = ">=3.9"
 license = {text = "MIT"}
-authors = [{name = "Your Name", email = "you@example.com"}]
+authors = [{name = "Luis Aguiar"}]
 keywords = ["aviation", "trajectory", "compression", "polyline", "kinematic", "flight"]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -35,8 +35,8 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/yourusername/aerosquash"
-Repository = "https://github.com/yourusername/aerosquash"
+Homepage = "https://github.com/luisaguiar/aerosquash"
+Repository = "https://github.com/luisaguiar/aerosquash"
 
 [build-system]
 requires = ["hatchling"]
