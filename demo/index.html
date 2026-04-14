@@ -1268,7 +1268,7 @@ function renderSavings() {
   const factor = rawKmlBytes / polyBytes;
   const pct = (1 - polyBytes / rawKmlBytes) * 100;
 
-  document.getElementById('stat-factor').textContent = factor.toFixed(factor >= 10 ? 0 : 1) + '× smaller';
+  document.getElementById('stat-factor').textContent = factor.toFixed(factor >= 10 ? 0 : 1) + '× smaller than raw KML';
 
   let meta = pct.toFixed(1) + '% size reduction vs raw KML';
   if (rawKmlGzipBytes != null && lastPolyGzipBytes != null) {
