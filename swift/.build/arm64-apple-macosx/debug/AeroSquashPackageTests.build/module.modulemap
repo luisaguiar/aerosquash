@@ -1,0 +1,4 @@
+module AeroSquashPackageTests {
+    header "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashPackageTests.build/AeroSquashPackageTests-Swift.h"
+    requires objc
+}

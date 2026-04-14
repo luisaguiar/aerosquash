@@ -1,0 +1,1299 @@
+{
+  "builtTestProducts" : [
+    {
+      "binaryPath" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashPackageTests.xctest/Contents/MacOS/AeroSquashPackageTests",
+      "packagePath" : "/Users/luisaguiar/code/aerosquash/swift",
+      "productName" : "AeroSquashPackageTests"
+    }
+  ],
+  "copyCommands" : {
+
+  },
+  "explicitTargetDependencyImportCheckingMode" : {
+    "none" : {
+
+    }
+  },
+  "generatedSourceTargetSet" : [
+
+  ],
+  "pluginDescriptions" : [
+
+  ],
+  "swiftCommands" : {
+    "C.AeroSquash-arm64-apple-macosx15.0-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/sources",
+      "importPath" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/Sources/AeroSquash/AeroSquash.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/Sources/AeroSquash/Compare.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/Sources/AeroSquash/KMLParser.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/Sources/AeroSquash/KinematicDP.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/Sources/AeroSquash/Polyline.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/Sources/AeroSquash/SampleData.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/Sources/AeroSquash/Types.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "AeroSquash",
+      "moduleOutputPath" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/Modules/AeroSquash.swiftmodule",
+      "objects" : [
+        "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/AeroSquash.swift.o",
+        "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/Compare.swift.o",
+        "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/KMLParser.swift.o",
+        "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/KinematicDP.swift.o",
+        "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/Polyline.swift.o",
+        "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/SampleData.swift.o",
+        "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/Types.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx13.0",
+        "-enable-batch-mode",
+        "-index-store-path",
+        "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j12",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-module-cache-path",
+        "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/AeroSquash-Swift.h",
+        "-swift-version",
+        "5",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "swift"
+      ],
+      "outputFileMapPath" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/AeroSquash.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/Compare.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/KMLParser.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/KinematicDP.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/Polyline.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/SampleData.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/Types.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/Modules/AeroSquash.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/luisaguiar/code/aerosquash/swift/Sources/AeroSquash/AeroSquash.swift",
+        "/Users/luisaguiar/code/aerosquash/swift/Sources/AeroSquash/Compare.swift",
+        "/Users/luisaguiar/code/aerosquash/swift/Sources/AeroSquash/KMLParser.swift",
+        "/Users/luisaguiar/code/aerosquash/swift/Sources/AeroSquash/KinematicDP.swift",
+        "/Users/luisaguiar/code/aerosquash/swift/Sources/AeroSquash/Polyline.swift",
+        "/Users/luisaguiar/code/aerosquash/swift/Sources/AeroSquash/SampleData.swift",
+        "/Users/luisaguiar/code/aerosquash/swift/Sources/AeroSquash/Types.swift"
+      ],
+      "tempsPath" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.AeroSquashPackageTests-arm64-apple-macosx15.0-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashPackageTests.build/sources",
+      "importPath" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashPackageTests.derived/runner.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/Modules/AeroSquashTests.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashPackageTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "AeroSquashPackageTests",
+      "moduleOutputPath" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/Modules/AeroSquashPackageTests.swiftmodule",
+      "objects" : [
+        "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashPackageTests.build/runner.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx13.0",
+        "-enable-batch-mode",
+        "-index-store-path",
+        "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-Xfrontend",
+        "-enable-cross-import-overlays",
+        "-j12",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-module-cache-path",
+        "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashPackageTests.build/AeroSquashPackageTests-Swift.h",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "swift"
+      ],
+      "outputFileMapPath" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashPackageTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashPackageTests.build/runner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/Modules/AeroSquashPackageTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashPackageTests.derived/runner.swift"
+      ],
+      "tempsPath" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashPackageTests.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.AeroSquashTests-arm64-apple-macosx15.0-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/sources",
+      "importPath" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/CompareTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/Golden/FlightPatternEps1000.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/GoldenVectorTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/KMLParserTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/KinematicDPTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/PolylineTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/PropertyTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/Modules/AeroSquash.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "AeroSquashTests",
+      "moduleOutputPath" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/Modules/AeroSquashTests.swiftmodule",
+      "objects" : [
+        "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/CompareTests.swift.o",
+        "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/FlightPatternEps1000.swift.o",
+        "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/GoldenVectorTests.swift.o",
+        "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/KMLParserTests.swift.o",
+        "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/KinematicDPTests.swift.o",
+        "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/PolylineTests.swift.o",
+        "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/PropertyTests.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-enable-batch-mode",
+        "-index-store-path",
+        "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-Xfrontend",
+        "-enable-cross-import-overlays",
+        "-j12",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-module-cache-path",
+        "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-swift-version",
+        "5",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "swift"
+      ],
+      "outputFileMapPath" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/CompareTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/FlightPatternEps1000.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/GoldenVectorTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/KMLParserTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/KinematicDPTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/PolylineTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/PropertyTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/Modules/AeroSquashTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/CompareTests.swift",
+        "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/Golden/FlightPatternEps1000.swift",
+        "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/GoldenVectorTests.swift",
+        "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/KMLParserTests.swift",
+        "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/KinematicDPTests.swift",
+        "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/PolylineTests.swift",
+        "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/PropertyTests.swift"
+      ],
+      "tempsPath" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.RunKMLParser-arm64-apple-macosx15.0-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/RunKMLParser.build/sources",
+      "importPath" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/Examples/RunKMLParser/main.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/Modules/AeroSquash.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/RunKMLParser.build/sources"
+        }
+      ],
+      "isLibrary" : false,
+      "moduleName" : "RunKMLParser",
+      "moduleOutputPath" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/Modules/RunKMLParser.swiftmodule",
+      "objects" : [
+        "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/RunKMLParser.build/main.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx13.0",
+        "-enable-batch-mode",
+        "-index-store-path",
+        "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j12",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-module-cache-path",
+        "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-Xfrontend",
+        "-entry-point-function-name",
+        "-Xfrontend",
+        "RunKMLParser_main",
+        "-swift-version",
+        "5",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "swift"
+      ],
+      "outputFileMapPath" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/RunKMLParser.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/RunKMLParser.build/main.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/Modules/RunKMLParser.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/luisaguiar/code/aerosquash/swift/Examples/RunKMLParser/main.swift"
+      ],
+      "tempsPath" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/RunKMLParser.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.RunKinematicDP-arm64-apple-macosx15.0-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/RunKinematicDP.build/sources",
+      "importPath" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/Examples/RunKinematicDP/main.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/Modules/AeroSquash.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/RunKinematicDP.build/sources"
+        }
+      ],
+      "isLibrary" : false,
+      "moduleName" : "RunKinematicDP",
+      "moduleOutputPath" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/Modules/RunKinematicDP.swiftmodule",
+      "objects" : [
+        "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/RunKinematicDP.build/main.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx13.0",
+        "-enable-batch-mode",
+        "-index-store-path",
+        "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j12",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-module-cache-path",
+        "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-Xfrontend",
+        "-entry-point-function-name",
+        "-Xfrontend",
+        "RunKinematicDP_main",
+        "-swift-version",
+        "5",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "swift"
+      ],
+      "outputFileMapPath" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/RunKinematicDP.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/RunKinematicDP.build/main.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/Modules/RunKinematicDP.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/luisaguiar/code/aerosquash/swift/Examples/RunKinematicDP/main.swift"
+      ],
+      "tempsPath" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/RunKinematicDP.build",
+      "wholeModuleOptimization" : false
+    }
+  },
+  "swiftFrontendCommands" : {
+
+  },
+  "swiftTargetScanArgs" : {
+    "AeroSquash" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "AeroSquash",
+      "-package-name",
+      "swift",
+      "-incremental",
+      "-c",
+      "/Users/luisaguiar/code/aerosquash/swift/Sources/AeroSquash/AeroSquash.swift",
+      "/Users/luisaguiar/code/aerosquash/swift/Sources/AeroSquash/Compare.swift",
+      "/Users/luisaguiar/code/aerosquash/swift/Sources/AeroSquash/KMLParser.swift",
+      "/Users/luisaguiar/code/aerosquash/swift/Sources/AeroSquash/KinematicDP.swift",
+      "/Users/luisaguiar/code/aerosquash/swift/Sources/AeroSquash/Polyline.swift",
+      "/Users/luisaguiar/code/aerosquash/swift/Sources/AeroSquash/SampleData.swift",
+      "/Users/luisaguiar/code/aerosquash/swift/Sources/AeroSquash/Types.swift",
+      "-I",
+      "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx13.0",
+      "-enable-batch-mode",
+      "-index-store-path",
+      "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j12",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-module-cache-path",
+      "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/AeroSquash-Swift.h",
+      "-swift-version",
+      "5",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "swift",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "AeroSquashPackageTests" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "AeroSquashPackageTests",
+      "-package-name",
+      "swift",
+      "-incremental",
+      "-c",
+      "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashPackageTests.derived/runner.swift",
+      "-I",
+      "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx13.0",
+      "-enable-batch-mode",
+      "-index-store-path",
+      "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-Xfrontend",
+      "-enable-cross-import-overlays",
+      "-j12",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-module-cache-path",
+      "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashPackageTests.build/AeroSquashPackageTests-Swift.h",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "swift",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "AeroSquashTests" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "AeroSquashTests",
+      "-package-name",
+      "swift",
+      "-incremental",
+      "-c",
+      "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/CompareTests.swift",
+      "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/Golden/FlightPatternEps1000.swift",
+      "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/GoldenVectorTests.swift",
+      "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/KMLParserTests.swift",
+      "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/KinematicDPTests.swift",
+      "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/PolylineTests.swift",
+      "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/PropertyTests.swift",
+      "-I",
+      "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-enable-batch-mode",
+      "-index-store-path",
+      "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-Xfrontend",
+      "-enable-cross-import-overlays",
+      "-j12",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-module-cache-path",
+      "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-swift-version",
+      "5",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "swift",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "RunKMLParser" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "RunKMLParser",
+      "-package-name",
+      "swift",
+      "-incremental",
+      "-c",
+      "/Users/luisaguiar/code/aerosquash/swift/Examples/RunKMLParser/main.swift",
+      "-I",
+      "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx13.0",
+      "-enable-batch-mode",
+      "-index-store-path",
+      "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j12",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-module-cache-path",
+      "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-Xfrontend",
+      "-entry-point-function-name",
+      "-Xfrontend",
+      "RunKMLParser_main",
+      "-swift-version",
+      "5",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "swift",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "RunKinematicDP" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "RunKinematicDP",
+      "-package-name",
+      "swift",
+      "-incremental",
+      "-c",
+      "/Users/luisaguiar/code/aerosquash/swift/Examples/RunKinematicDP/main.swift",
+      "-I",
+      "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx13.0",
+      "-enable-batch-mode",
+      "-index-store-path",
+      "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j12",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-module-cache-path",
+      "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-Xfrontend",
+      "-entry-point-function-name",
+      "-Xfrontend",
+      "RunKinematicDP_main",
+      "-swift-version",
+      "5",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "swift",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ]
+  },
+  "targetDependencyMap" : {
+    "AeroSquash" : [
+
+    ],
+    "AeroSquashPackageTests" : [
+      "AeroSquashTests",
+      "AeroSquash"
+    ],
+    "AeroSquashTests" : [
+      "AeroSquash"
+    ],
+    "RunKMLParser" : [
+      "AeroSquash"
+    ],
+    "RunKinematicDP" : [
+      "AeroSquash"
+    ]
+  },
+  "testDiscoveryCommands" : {
+
+  },
+  "testEntryPointCommands" : {
+    "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashPackageTests.derived/runner.swift" : {
+      "inputs" : [
+
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashPackageTests.derived/runner.swift"
+        }
+      ]
+    }
+  },
+  "traitConfiguration" : {
+    "enableAllTraits" : false
+  },
+  "writeCommands" : {
+    "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/Sources/AeroSquash/AeroSquash.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/Sources/AeroSquash/Compare.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/Sources/AeroSquash/KMLParser.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/Sources/AeroSquash/KinematicDP.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/Sources/AeroSquash/Polyline.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/Sources/AeroSquash/SampleData.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/Sources/AeroSquash/Types.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/sources"
+    },
+    "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashPackageTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashPackageTests.derived/runner.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashPackageTests.build/sources"
+    },
+    "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashPackageTests.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/AeroSquash.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/Compare.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/KMLParser.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/KinematicDP.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/Polyline.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/SampleData.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/Types.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashPackageTests.build/runner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/CompareTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/FlightPatternEps1000.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/GoldenVectorTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/KMLParserTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/KinematicDPTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/PolylineTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/PropertyTests.swift.o"
+        }
+      ],
+      "outputFilePath" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashPackageTests.product/Objects.LinkFileList"
+    },
+    "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/CompareTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/Golden/FlightPatternEps1000.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/GoldenVectorTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/KMLParserTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/KinematicDPTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/PolylineTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/PropertyTests.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/sources"
+    },
+    "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/RunKMLParser-entitlement.plist" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<entitlement-plist>"
+        },
+        {
+          "kind" : "virtual",
+          "name" : "<com.apple.security.get-task-allow>"
+        }
+      ],
+      "outputFilePath" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/RunKMLParser-entitlement.plist"
+    },
+    "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/RunKMLParser.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/Examples/RunKMLParser/main.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/RunKMLParser.build/sources"
+    },
+    "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/RunKMLParser.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/AeroSquash.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/Compare.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/KMLParser.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/KinematicDP.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/Polyline.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/SampleData.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/Types.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/RunKMLParser.build/main.swift.o"
+        }
+      ],
+      "outputFilePath" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/RunKMLParser.product/Objects.LinkFileList"
+    },
+    "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/RunKinematicDP-entitlement.plist" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<entitlement-plist>"
+        },
+        {
+          "kind" : "virtual",
+          "name" : "<com.apple.security.get-task-allow>"
+        }
+      ],
+      "outputFilePath" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/RunKinematicDP-entitlement.plist"
+    },
+    "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/RunKinematicDP.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/Examples/RunKinematicDP/main.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/RunKinematicDP.build/sources"
+    },
+    "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/RunKinematicDP.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/AeroSquash.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/Compare.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/KMLParser.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/KinematicDP.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/Polyline.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/SampleData.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquash.build/Types.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/RunKinematicDP.build/main.swift.o"
+        }
+      ],
+      "outputFilePath" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/RunKinematicDP.product/Objects.LinkFileList"
+    },
+    "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt" : {
+      "alwaysOutOfDate" : true,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<swift-get-version>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+        }
+      ],
+      "outputFilePath" : "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+    }
+  }
+}

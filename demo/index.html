@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AeroSquash — Playground</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --background: hsl(0 0% 100%);
+    --foreground: hsl(240 10% 3.9%);
+    --card: hsl(0 0% 100%);
+    --card-foreground: hsl(240 10% 3.9%);
+    --muted: hsl(240 4.8% 95.9%);
+    --muted-foreground: hsl(240 3.8% 46.1%);
+    --border: hsl(240 5.9% 90%);
+    --input: hsl(240 5.9% 90%);
+    --ring: hsl(240 5% 64.9%);
+    --primary: hsl(240 5.9% 10%);
+    --primary-foreground: hsl(0 0% 98%);
+    --accent: hsl(240 4.8% 95.9%);
+    --radius: 0.625rem;
+
+    --original: hsl(240 3.8% 46.1%);
+    --simplified: hsl(240 10% 3.9%);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background: hsl(240 10% 3.9%);
+      --foreground: hsl(0 0% 98%);
+      --card: hsl(240 10% 5.9%);
+      --card-foreground: hsl(0 0% 98%);
+      --muted: hsl(240 3.7% 15.9%);
+      --muted-foreground: hsl(240 5% 64.9%);
+      --border: hsl(240 3.7% 15.9%);
+      --input: hsl(240 3.7% 15.9%);
+      --ring: hsl(240 4.9% 83.9%);
+      --primary: hsl(0 0% 98%);
+      --primary-foreground: hsl(240 5.9% 10%);
+      --accent: hsl(240 3.7% 15.9%);
+
+      --original: hsl(240 5% 50%);
+      --simplified: hsl(0 0% 98%);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* ── Header ── */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--border);
+    background: var(--card);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    font-size: 15px;
+  }
+  .brand .mark {
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    display: grid; place-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .brand .tag {
+    color: var(--muted-foreground);
+    font-weight: 400;
+    font-size: 13px;
+    margin-left: 4px;
+  }
+  .header-links {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: calc(var(--radius) - 2px);
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--foreground);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.12s ease;
+  }
+  .link-btn:hover { background: var(--muted); }
+
+  /* ── Main layout ── */
+  main {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    min-height: 0;
+  }
+  @media (max-width: 900px) {
+    main { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  }
+
+  .sidebar {
+    padding: 20px;
+    overflow-y: auto;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .viz {
+    display: grid;
+    grid-template-rows: 1fr 190px 52px;
+    min-height: 0;
+  }
+  .map-wrap {
+    position: relative;
+    min-height: 0;
+  }
+
+  /* ── Card ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--foreground);
+    margin-bottom: 4px;
+  }
+  .card-desc {
+    font-size: 12px;
+    color: var(--muted-foreground);
+    margin-bottom: 12px;
+  }
+
+  /* ── Dropzone ── */
+  .dropzone {
+    border: 1.5px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 24px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    background: var(--card);
+  }
+  .dropzone:hover { border-color: var(--ring); background: var(--muted); }
+  .dropzone:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .dropzone.dragging { border-color: var(--foreground); background: var(--muted); }
+  .dropzone .icon {
+    width: 32px; height: 32px;
+    margin: 0 auto 10px;
+    color: var(--muted-foreground);
+  }
+  .dropzone .title { font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+  .dropzone .subtitle { font-size: 12px; color: var(--muted-foreground); }
+  .dropzone input[type="file"] { display: none; }
+
+  .sample-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .btn {
+    flex: 1;
+    padding: 7px 12px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: calc(var(--radius) - 2px);
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--foreground);
+    cursor: pointer;
+    transition: background 0.12s ease;
+  }
+  .btn:hover { background: var(--muted); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn.primary {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    border-color: var(--primary);
+  }
+  .btn.primary:hover { opacity: 0.9; background: var(--primary); }
+
+  /* ── Slider ── */
+  .slider-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+  }
+  .slider-label { font-size: 12px; color: var(--muted-foreground); }
+  .slider-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    background: var(--muted);
+    border-radius: 2px;
+    outline: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--primary);
+    cursor: pointer;
+    border: 2px solid var(--card);
+    box-shadow: 0 0 0 1px var(--border);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--primary);
+    cursor: pointer;
+    border: 2px solid var(--card);
+    box-shadow: 0 0 0 1px var(--border);
+  }
+  input[type="range"]:disabled { opacity: 0.4; }
+
+  .slider-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted-foreground);
+    margin-top: 6px;
+  }
+
+  .units-toggle {
+    display: flex;
+    gap: 0;
+    margin-top: 12px;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) - 2px);
+    overflow: hidden;
+    width: fit-content;
+  }
+  .units-toggle button {
+    background: var(--card);
+    border: none;
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted-foreground);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .units-toggle button.active {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  /* ── Stats ── */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .stat-box {
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) - 2px);
+    padding: 10px 12px;
+    background: var(--card);
+  }
+  .stat-box .label {
+    font-size: 10px;
+    color: var(--muted-foreground);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 500;
+  }
+  .stat-box .value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+    letter-spacing: -0.02em;
+  }
+  .stat-box .sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted-foreground);
+  }
+  .savings-strip {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) - 2px);
+    background: var(--muted);
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .savings-factor {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    color: var(--foreground);
+  }
+  .savings-meta {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    line-height: 1.3;
+  }
+  .stat-meta-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--muted-foreground);
+  }
+  .stat-inline {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--foreground);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ── Encoded output ── */
+  .encoded {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) - 2px);
+    background: var(--muted);
+    max-height: 110px;
+    overflow: auto;
+    word-break: break-all;
+    line-height: 1.4;
+    color: var(--muted-foreground);
+  }
+  .encoded + .sample-row { margin-top: 8px; }
+
+  /* ── Map ── */
+  #map {
+    height: 100%;
+    background: var(--muted);
+  }
+  #map .leaflet-container {
+    background: var(--muted);
+    font-family: inherit;
+  }
+
+  /* ── HUD cards (over map) ── */
+  .hud {
+    position: absolute;
+    top: 14px; left: 14px;
+    margin-left: 36px;  /* clear Leaflet zoom control */
+    display: flex;
+    gap: 8px;
+    z-index: 450;
+    pointer-events: none;
+  }
+  .hud-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) - 2px);
+    padding: 8px 12px;
+    min-width: 86px;
+    pointer-events: auto;
+    backdrop-filter: blur(6px);
+    background: color-mix(in srgb, var(--card) 90%, transparent);
+  }
+  .hud-title {
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted-foreground);
+    margin-bottom: 2px;
+  }
+  .hud-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .hud-unit {
+    font-size: 10px;
+    color: var(--muted-foreground);
+    margin-left: 3px;
+  }
+
+  /* ── Compass ── */
+  .compass {
+    position: absolute;
+    top: 14px; right: 14px;
+    width: 72px; height: 72px;
+    z-index: 450;
+    background: color-mix(in srgb, var(--card) 90%, transparent);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+  }
+  .compass svg { width: 100%; height: 100%; display: block; }
+  .compass-needle {
+    transition: transform 0.25s ease;
+    transform-origin: 36px 36px;
+    transform-box: view-box;
+  }
+
+  /* ── Plane marker ── */
+  .plane-icon svg { display: block; }
+
+  /* ── Profile panel ── */
+  .profile-panel {
+    border-top: 1px solid var(--border);
+    background: var(--card);
+    position: relative;
+    cursor: crosshair;
+    min-height: 0;
+  }
+  .profile-panel canvas { display: block; width: 100%; height: 100%; }
+
+  /* ── Playback controls ── */
+  .playback {
+    border-top: 1px solid var(--border);
+    background: var(--card);
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .icon-btn {
+    width: 32px; height: 32px;
+    display: grid; place-items: center;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--foreground);
+    border-radius: calc(var(--radius) - 2px);
+    cursor: pointer;
+    padding: 0;
+  }
+  .icon-btn:hover { background: var(--muted); }
+  .icon-btn svg { width: 12px; height: 12px; fill: currentColor; }
+  .timeline {
+    flex: 1;
+    height: 4px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: var(--muted);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+  }
+  .timeline::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--foreground);
+    cursor: grab;
+    border: 2px solid var(--card);
+    box-shadow: 0 0 0 1px var(--border);
+  }
+  .timeline::-moz-range-thumb {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--foreground);
+    cursor: grab;
+    border: 2px solid var(--card);
+  }
+  .time-display {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted-foreground);
+    min-width: 56px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .speed-btns {
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) - 2px);
+    overflow: hidden;
+  }
+  .speed-btn {
+    background: var(--card);
+    border: none;
+    padding: 5px 8px;
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--muted-foreground);
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .speed-btn:hover { background: var(--muted); color: var(--foreground); }
+  .speed-btn.active { background: var(--primary); color: var(--primary-foreground); }
+  .playback.disabled { opacity: 0.5; pointer-events: none; }
+
+  /* ── Empty state ── */
+  .empty-state {
+    height: 100%;
+    display: grid;
+    place-items: center;
+    color: var(--muted-foreground);
+    text-align: center;
+    padding: 40px;
+  }
+  .empty-state .empty-icon {
+    width: 48px; height: 48px;
+    margin: 0 auto 16px;
+    color: var(--muted-foreground);
+    opacity: 0.5;
+  }
+  .empty-state h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--foreground);
+    margin-bottom: 6px;
+  }
+  .empty-state p { font-size: 13px; max-width: 320px; }
+
+  .hidden { display: none !important; }
+
+  /* ── Scrollbar polish ── */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--muted-foreground); }
+
+  /* Leaflet dark map styling */
+  @media (prefers-color-scheme: dark) {
+    .leaflet-tile { filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9); }
+    .leaflet-control-attribution,
+    .leaflet-control-zoom a { filter: invert(1) hue-rotate(180deg); }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header>
+    <div class="brand">
+      <span class="mark">A</span>
+      <span>AeroSquash</span>
+      <span class="tag">· Playground</span>
+    </div>
+    <div class="header-links">
+      <a class="link-btn" href="../README.md">Docs</a>
+      <a class="link-btn" href="https://github.com/luisaguiar/aerosquash" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <main>
+    <aside class="sidebar">
+
+      <!-- Upload -->
+      <section>
+        <div class="card-title">Upload flight</div>
+        <div class="card-desc">Drop a KML file with a flight track (gx:Track or LineString).</div>
+        <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Upload KML file">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          <div class="title">Drop KML or click to browse</div>
+          <div class="subtitle">Nothing leaves your browser.</div>
+        </div>
+        <input type="file" id="file-input" accept=".kml,application/vnd.google-earth.kml+xml,text/xml" hidden />
+        <div class="sample-row">
+          <button class="btn" id="btn-sample">Load sample flight</button>
+        </div>
+      </section>
+
+      <!-- Controls (hidden until load) -->
+      <section class="card hidden" id="controls">
+        <div class="card-title">Simplification</div>
+        <div class="card-desc">Tune ε — higher drops more points while preserving maneuvers.</div>
+        <div class="slider-row">
+          <span class="slider-label">Epsilon</span>
+          <span class="slider-value"><span id="eps-value">20</span> <span id="eps-unit">ft</span></span>
+        </div>
+        <input type="range" id="eps" min="0" max="100" value="35" step="1" />
+        <div class="slider-meta">
+          <span>5</span>
+          <span>~30</span>
+          <span>200+</span>
+        </div>
+        <div class="units-toggle">
+          <button data-units="feet" class="active">feet</button>
+          <button data-units="meters">meters</button>
+        </div>
+      </section>
+
+      <!-- Stats -->
+      <section class="card hidden" id="stats">
+        <div class="card-title">Compression</div>
+        <div class="card-desc">Points, bytes, and savings for the current ε. Gzipped figures show wire-format comparison.</div>
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="label">Original</div>
+            <div class="value" id="stat-original">—</div>
+            <div class="sub"><span id="stat-kml-size">—</span></div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Simplified</div>
+            <div class="value" id="stat-simplified">—</div>
+            <div class="sub"><span id="stat-poly-size">—</span></div>
+          </div>
+        </div>
+        <div class="savings-strip" id="savings-strip">
+          <span class="savings-factor" id="stat-factor">—</span>
+          <span class="savings-meta" id="stat-factor-meta">—</span>
+        </div>
+        <div class="stat-meta-row">
+          <span>Duration <span class="stat-inline" id="stat-duration">—</span></span>
+          <span>Kept <span class="stat-inline" id="stat-ratio">—</span></span>
+        </div>
+      </section>
+
+      <!-- Encoded preview -->
+      <section class="card hidden" id="encoded-card">
+        <div class="card-title">Polyline</div>
+        <div class="card-desc">Compact string you can store, transmit, or decode back to KML.</div>
+        <div class="encoded" id="encoded-text">—</div>
+        <div class="sample-row">
+          <button class="btn" id="copy-btn">Copy polyline</button>
+          <button class="btn" id="download-kml-btn">Download KML</button>
+        </div>
+      </section>
+
+    </aside>
+
+    <section class="viz">
+      <div class="map-wrap">
+        <div id="map"></div>
+        <!-- HUD (over map) -->
+        <div class="hud hidden" id="hud">
+          <div class="hud-card">
+            <div class="hud-title">Altitude</div>
+            <div><span class="hud-value" id="hud-alt">—</span><span class="hud-unit" id="hud-alt-unit">ft</span></div>
+          </div>
+          <div class="hud-card">
+            <div class="hud-title">Speed</div>
+            <div><span class="hud-value" id="hud-spd">—</span><span class="hud-unit">kt</span></div>
+          </div>
+          <div class="hud-card">
+            <div class="hud-title">Heading</div>
+            <div><span class="hud-value" id="hud-crs">—</span><span class="hud-unit">°</span></div>
+          </div>
+        </div>
+        <!-- Compass -->
+        <div class="compass hidden" id="compass">
+          <svg viewBox="0 0 72 72">
+            <circle cx="36" cy="36" r="32" fill="none" stroke="var(--border)" stroke-width="1"/>
+            <text x="36" y="13" text-anchor="middle" fill="var(--foreground)" font-size="8" font-family="Inter" font-weight="600">N</text>
+            <text x="62" y="39" text-anchor="middle" fill="var(--muted-foreground)" font-size="7" font-family="Inter">E</text>
+            <text x="36" y="65" text-anchor="middle" fill="var(--muted-foreground)" font-size="7" font-family="Inter">S</text>
+            <text x="10" y="39" text-anchor="middle" fill="var(--muted-foreground)" font-size="7" font-family="Inter">W</text>
+            <line x1="36" y1="6" x2="36" y2="10" stroke="var(--muted-foreground)" stroke-width="1"/>
+            <line x1="36" y1="62" x2="36" y2="66" stroke="var(--muted-foreground)" stroke-width="1"/>
+            <line x1="6" y1="36" x2="10" y2="36" stroke="var(--muted-foreground)" stroke-width="1"/>
+            <line x1="62" y1="36" x2="66" y2="36" stroke="var(--muted-foreground)" stroke-width="1"/>
+            <g class="compass-needle" id="compass-needle">
+              <polygon points="36,12 39,36 36,33 33,36" fill="var(--foreground)"/>
+              <polygon points="36,60 39,38 36,41 33,38" fill="var(--muted-foreground)"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Profile (altitude + speed overlay) -->
+      <div class="profile-panel" id="profile-panel">
+        <canvas id="profile-canvas"></canvas>
+      </div>
+
+      <!-- Playback controls -->
+      <div class="playback disabled" id="playback">
+        <button class="icon-btn" id="btn-play" title="Play / Pause" aria-label="Play or pause replay">
+          <svg viewBox="0 0 24 24" id="play-icon"><polygon points="5,3 19,12 5,21"/></svg>
+        </button>
+        <input type="range" class="timeline" id="timeline" min="0" max="1000" value="0" aria-label="Flight timeline" />
+        <span class="time-display" id="time-display">0:00</span>
+        <div class="speed-btns" role="group" aria-label="Playback speed">
+          <button class="speed-btn" data-speed="1">1×</button>
+          <button class="speed-btn active" data-speed="5">5×</button>
+          <button class="speed-btn" data-speed="20">20×</button>
+          <button class="speed-btn" data-speed="50">50×</button>
+        </div>
+      </div>
+
+      <div class="empty-state hidden" id="empty">
+        <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+        </svg>
+        <h3>No flight loaded</h3>
+        <p>Upload a KML or load the sample flight to see the kinematic Douglas-Peucker simplification.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="./aerosquash.js"></script>
+<script>
+(function () {
+'use strict';
+
+if (typeof AeroSquash === 'undefined') {
+  document.body.innerHTML = '<div style="padding:40px;font-family:Inter,sans-serif;max-width:520px;margin:80px auto;"><h2 style="margin-bottom:12px;">Could not load aerosquash.js</h2><p style="color:#666;line-height:1.5;">Make sure <code>aerosquash.js</code> is next to <code>index.html</code>. If you opened the file directly, try rebuilding with <code>cd js && npm run build:browser</code>.</p></div>';
+  return;
+}
+
+const { kmlToPoints, kinematicDP, encodePolyline, pointsToKML } = AeroSquash;
+const SAMPLE_URL = './sample-flight.kml';
+
+function cssVar(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+function mapStyles() {
+  return {
+    original: { color: cssVar('--original'), weight: 1.5, opacity: 0.55 },
+    simplified: { color: cssVar('--simplified'), weight: 3, opacity: 1 },
+  };
+}
+
+let rawPoints = null;      // Point6DTuple[] from kmlToPoints
+let lastSimplified = null; // last Point6DTuple[] from kinematicDP (for KML export + replay)
+let currentUnits = 'feet';
+let rawKmlBytes = 0;       // byte size of the currently-loaded KML source
+let rawKmlGzipBytes = null;
+let lastEncoded = '';
+let map, originalLayer, simplifiedLayer, markersLayer, planeMarker, trailLine;
+
+const textEncoder = new TextEncoder();
+const byteLen = s => textEncoder.encode(s).length;
+
+async function gzipSize(text) {
+  if (typeof CompressionStream === 'undefined') return null;
+  try {
+    const stream = new Blob([text]).stream().pipeThrough(new CompressionStream('gzip'));
+    const ab = await new Response(stream).arrayBuffer();
+    return ab.byteLength;
+  } catch { return null; }
+}
+
+function formatBytes(n) {
+  if (n == null) return '—';
+  if (n < 1024) return n.toLocaleString() + ' B';
+  if (n < 1024 * 1024) return (n / 1024).toFixed(n < 10240 ? 2 : 1) + ' KB';
+  return (n / 1048576).toFixed(2) + ' MB';
+}
+
+// ── Init map ──
+function initMap() {
+  map = L.map('map', { zoomControl: true, attributionControl: true, preferCanvas: true });
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap &copy; CARTO',
+    subdomains: 'abcd',
+    maxZoom: 19,
+  }).addTo(map);
+  map.setView([36.35, -94.22], 10);
+}
+initMap();
+
+// ── Epsilon slider: log scale 5 → 500 ──
+const epsSlider = document.getElementById('eps');
+const epsValueLabel = document.getElementById('eps-value');
+const epsUnitLabel = document.getElementById('eps-unit');
+
+function sliderToEpsilon(value) {
+  const min = Math.log(5);
+  const max = Math.log(500);
+  const t = value / 100;
+  return Math.round(Math.exp(min + t * (max - min)));
+}
+
+function setEpsilonLabel() {
+  const v = sliderToEpsilon(+epsSlider.value);
+  epsValueLabel.textContent = v;
+  epsUnitLabel.textContent = currentUnits === 'feet' ? 'ft' : 'm';
+}
+
+epsSlider.addEventListener('input', () => {
+  setEpsilonLabel();
+  run(true);
+});
+
+// ── Units toggle ──
+document.querySelectorAll('.units-toggle button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const nextUnits = btn.dataset.units;
+    if (nextUnits === currentUnits) return;
+
+    // Convert altitudes in rawPoints in place
+    if (rawPoints) {
+      const FT_TO_M = 0.3048;
+      const factor = nextUnits === 'meters' ? FT_TO_M : 1 / FT_TO_M;
+      rawPoints = rawPoints.map(p => [p[0], p[1], p[2] * factor, p[3], p[4], p[5]]);
+    }
+
+    currentUnits = nextUnits;
+    document.querySelectorAll('.units-toggle button').forEach(b => b.classList.toggle('active', b === btn));
+    setEpsilonLabel();
+    run(true);
+  });
+});
+
+setEpsilonLabel();
+
+// ── File handling ──
+const dropzone = document.getElementById('dropzone');
+const fileInput = document.getElementById('file-input');
+
+fileInput.addEventListener('change', e => {
+  const file = e.target.files && e.target.files[0];
+  if (file) loadFile(file);
+  fileInput.value = '';
+});
+
+dropzone.addEventListener('click', () => fileInput.click());
+dropzone.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    fileInput.click();
+  }
+});
+
+['dragenter', 'dragover'].forEach(evt => {
+  dropzone.addEventListener(evt, e => {
+    e.preventDefault();
+    dropzone.classList.add('dragging');
+  });
+});
+['dragleave', 'dragend'].forEach(evt => {
+  dropzone.addEventListener(evt, () => dropzone.classList.remove('dragging'));
+});
+dropzone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropzone.classList.remove('dragging');
+  const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+  if (file) loadFile(file);
+});
+
+async function loadFile(file) {
+  try {
+    const text = await file.text();
+    ingest(text);
+  } catch (err) {
+    console.error(err);
+    alert('Could not read file: ' + err.message);
+  }
+}
+
+document.getElementById('btn-sample').addEventListener('click', async () => {
+  try {
+    const res = await fetch(SAMPLE_URL);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    ingest(await res.text());
+  } catch (err) {
+    // file:// origin blocks fetch — fall back to a small synthetic sample.
+    console.warn('Could not fetch sample KML (' + err.message + '), using synthetic fallback.');
+    ingest(syntheticSampleKML());
+  }
+});
+
+// Small procedural sample so the demo works from file:// origins where
+// fetch() of sibling files is blocked. ~120 points, simulates a climb +
+// S-turn + descent over 6 minutes.
+function syntheticSampleKML() {
+  const start = new Date('2024-06-01T15:00:00Z').getTime();
+  const whens = [];
+  const coords = [];
+  const N = 120;
+  const lat0 = 36.35, lng0 = -94.22;
+  for (let i = 0; i < N; i++) {
+    const t = i / (N - 1);
+    const s = Math.sin(t * Math.PI * 2.2);
+    const lat = lat0 + 0.012 * t + 0.004 * s;
+    const lng = lng0 + 0.03 * t + 0.01 * Math.cos(t * Math.PI * 2.2);
+    const alt = 300 + 700 * Math.sin(t * Math.PI);
+    const when = new Date(start + i * 3000).toISOString();
+    whens.push('<when>' + when + '</when>');
+    coords.push('<gx:coord>' + lng.toFixed(6) + ' ' + lat.toFixed(6) + ' ' + alt.toFixed(2) + '</gx:coord>');
+  }
+  return '<?xml version="1.0" encoding="UTF-8"?>' +
+    '<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2">' +
+    '<Document><Placemark><gx:Track>' +
+    whens.join('') + coords.join('') +
+    '</gx:Track></Placemark></Document></kml>';
+}
+
+function ingest(kmlText) {
+  try {
+    // Parse KML — library accepts 'feet' to auto-convert altitude
+    const points = kmlToPoints(kmlText, 5.0, currentUnits);
+    if (!points.length) throw new Error('No flight points found in KML');
+    rawPoints = points;
+    rawKmlBytes = byteLen(kmlText);
+    rawKmlGzipBytes = null;
+    showLoaded();
+    run();
+    // Compute gzipped size in the background — KBs are quick, MBs fine too
+    gzipSize(kmlText).then(sz => {
+      rawKmlGzipBytes = sz;
+      renderSavings();  // refresh once gzip number is ready
+    });
+  } catch (err) {
+    console.error(err);
+    alert('Could not parse KML: ' + err.message);
+  }
+}
+
+function showLoaded() {
+  ['controls', 'stats', 'encoded-card', 'hud', 'compass'].forEach(id =>
+    document.getElementById(id).classList.remove('hidden')
+  );
+  document.getElementById('playback').classList.remove('disabled');
+  document.getElementById('empty').classList.add('hidden');
+}
+
+// ── Core pipeline ──
+function run(preserveReplayTime) {
+  if (!rawPoints) return;
+  const epsilon = sliderToEpsilon(+epsSlider.value);
+
+  const t0 = performance.now();
+  const simplified = kinematicDP(rawPoints, epsilon, { units: currentUnits });
+  const simplifiedTuples = simplified.map(p => [p.lat, p.lng, p.alt, p.speed, p.course, p.time]);
+  const encoded = encodePolyline(simplifiedTuples, currentUnits);
+  const dt = performance.now() - t0;
+
+  // Keep current replay time across re-simplifications
+  const prevTime = preserveReplayTime && lastSimplified ? lastSimplified[currentIdx][5] : 0;
+
+  lastSimplified = simplifiedTuples;
+
+  renderMap(rawPoints, simplifiedTuples);
+  renderStats(rawPoints, simplifiedTuples, encoded, dt);
+  renderEncoded(encoded);
+
+  // Snap playback index to whatever point is closest to prevTime
+  const idx = preserveReplayTime ? findIndexByTime(simplifiedTuples, prevTime) : 0;
+  currentIdx = idx;
+  accumTime = simplifiedTuples[idx][5] - simplifiedTuples[0][5];
+  setIndex(idx);
+}
+
+function findIndexByTime(pts, t) {
+  let idx = 0;
+  for (let i = 0; i < pts.length; i++) if (pts[i][5] <= t) idx = i;
+  return idx;
+}
+
+// ── Render: map ──
+function renderMap(original, simplified) {
+  const S = mapStyles();
+
+  if (originalLayer) originalLayer.remove();
+  if (simplifiedLayer) simplifiedLayer.remove();
+  if (markersLayer) markersLayer.remove();
+  if (trailLine) trailLine.remove();
+
+  const origLatLngs = original.map(p => [p[0], p[1]]);
+  const simpLatLngs = simplified.map(p => [p[0], p[1]]);
+
+  originalLayer = L.polyline(origLatLngs, S.original).addTo(map);
+  simplifiedLayer = L.polyline(simpLatLngs, S.simplified).addTo(map);
+
+  markersLayer = L.layerGroup();
+  simplified.forEach(p => {
+    L.circleMarker([p[0], p[1]], {
+      radius: 2,
+      color: S.simplified.color,
+      fillColor: S.simplified.color,
+      fillOpacity: 1,
+      weight: 1,
+    }).addTo(markersLayer);
+  });
+  markersLayer.addTo(map);
+
+  // Trail (recent simplified path up to current playhead)
+  trailLine = L.polyline([], {
+    color: S.simplified.color,
+    weight: 3,
+    opacity: 0.9,
+  }).addTo(map);
+
+  // Plane marker — recreated each run so the icon picks up current theme colour
+  if (planeMarker) planeMarker.remove();
+  planeMarker = L.marker([simplified[0][0], simplified[0][1]], {
+    icon: planeIcon(simplified[0][4]),
+    zIndexOffset: 1000,
+  }).addTo(map);
+
+  map.fitBounds(originalLayer.getBounds(), { padding: [28, 28] });
+}
+
+function planeIcon(heading) {
+  const fg = cssVar('--foreground');
+  const border = cssVar('--border');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 36 36" class="plane-icon">
+    <g transform="rotate(${heading}, 18, 18)">
+      <path d="M18 3 L22 18 L27 20 L27 22 L22 20 L20 30 L23 32 L23 33 L18 31 L13 33 L13 32 L16 30 L14 20 L9 22 L9 20 L14 18 Z"
+        fill="${fg}" stroke="${border}" stroke-width="0.5" opacity="0.95"/>
+    </g>
+  </svg>`;
+  return L.divIcon({ html: svg, className: '', iconSize: [34, 34], iconAnchor: [17, 17] });
+}
+
+// ── Render: profile canvas (altitude + speed overlay, dual y-axis) ──
+const canvas = document.getElementById('profile-canvas');
+const ctx = canvas.getContext('2d');
+const PROFILE_PAD = { left: 48, right: 48, top: 14, bottom: 18 };
+let canvasW = 800, canvasH = 180;
+
+function resizeCanvas() {
+  const rect = canvas.parentElement.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = Math.max(1, rect.width * dpr);
+  canvas.height = Math.max(1, rect.height * dpr);
+  canvasW = rect.width;
+  canvasH = rect.height;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function drawProfile() {
+  if (!rawPoints) return;
+  resizeCanvas();
+  const w = canvasW, h = canvasH;
+  const pl = PROFILE_PAD.left, pr = PROFILE_PAD.right, pt = PROFILE_PAD.top, pb = PROFILE_PAD.bottom;
+  const pw = w - pl - pr, ph = h - pt - pb;
+
+  const fg = cssVar('--foreground');
+  const muted = cssVar('--muted-foreground');
+  const border = cssVar('--border');
+  const bg = cssVar('--card');
+
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const tMin = rawPoints[0][5];
+  const tMax = rawPoints[rawPoints.length - 1][5];
+  const span = Math.max(1e-6, tMax - tMin);
+
+  const alts = rawPoints.map(p => p[2]);
+  const spds = rawPoints.map(p => p[3]);
+  const altMin = Math.min(...alts, 0);
+  const altMax = Math.max(...alts) * 1.08 || 1;
+  const spdMax = Math.max(...spds) * 1.1 || 1;
+
+  const xOfT = t => pl + ((t - tMin) / span) * pw;
+  const yAlt = v => pt + ph - ((v - altMin) / (altMax - altMin)) * ph;
+  const ySpd = v => pt + ph - (v / spdMax) * ph;
+
+  // Gridlines
+  ctx.strokeStyle = border;
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) {
+    const y = pt + (ph * i) / 4;
+    ctx.beginPath(); ctx.moveTo(pl, y); ctx.lineTo(pl + pw, y); ctx.stroke();
+  }
+
+  const drawSeries = (pts, valIdx, yFn, opacity, width) => {
+    ctx.beginPath();
+    for (let i = 0; i < pts.length; i++) {
+      const x = xOfT(pts[i][5]);
+      const y = yFn(pts[i][valIdx]);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.globalAlpha = opacity;
+    ctx.lineWidth = width;
+    ctx.strokeStyle = fg;
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+  };
+
+  // Altitude area fill (subtle flat alpha — canvas gradients don't support color-mix)
+  ctx.beginPath();
+  ctx.moveTo(xOfT(rawPoints[0][5]), yAlt(altMin));
+  for (const p of rawPoints) ctx.lineTo(xOfT(p[5]), yAlt(p[2]));
+  ctx.lineTo(xOfT(rawPoints[rawPoints.length - 1][5]), yAlt(altMin));
+  ctx.closePath();
+  ctx.fillStyle = fg;
+  ctx.globalAlpha = 0.08;
+  ctx.fill();
+  ctx.globalAlpha = 1;
+
+  // Original (faint) alt + speed
+  drawSeries(rawPoints, 2, yAlt, 0.35, 1);
+  drawSeries(rawPoints, 3, ySpd, 0.25, 1);
+
+  // Simplified (bold solid alt, dashed speed to differentiate)
+  if (lastSimplified && lastSimplified.length) {
+    // Altitude — solid line
+    ctx.setLineDash([]);
+    drawSeries(lastSimplified, 2, yAlt, 1, 1.6);
+    // Speed — dashed to distinguish on the same chart
+    ctx.setLineDash([3, 3]);
+    drawSeries(lastSimplified, 3, ySpd, 0.85, 1.3);
+    ctx.setLineDash([]);
+  }
+
+  // Labels — altitude on left (feet/meters), speed on right (kt)
+  ctx.font = '10px "JetBrains Mono", monospace';
+  ctx.fillStyle = muted;
+  ctx.textAlign = 'right';
+  for (let i = 0; i <= 4; i++) {
+    const v = altMin + (altMax - altMin) * (4 - i) / 4;
+    ctx.fillText(Math.round(v).toLocaleString(), pl - 6, pt + (ph * i) / 4 + 3);
+  }
+  ctx.textAlign = 'left';
+  for (let i = 0; i <= 4; i++) {
+    const v = spdMax * (4 - i) / 4;
+    ctx.fillText(Math.round(v).toString(), pl + pw + 6, pt + (ph * i) / 4 + 3);
+  }
+
+  // Axis labels (vertical)
+  ctx.save();
+  ctx.translate(12, pt + ph / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.font = '9px Inter, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('ALT (' + (currentUnits === 'feet' ? 'ft' : 'm') + ')', 0, 0);
+  ctx.restore();
+  ctx.save();
+  ctx.translate(w - 10, pt + ph / 2);
+  ctx.rotate(Math.PI / 2);
+  ctx.font = '9px Inter, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('SPD (kt)', 0, 0);
+  ctx.restore();
+
+  // Time labels (minutes:seconds)
+  ctx.textAlign = 'center';
+  ctx.font = '10px "JetBrains Mono", monospace';
+  for (let i = 0; i <= 5; i++) {
+    const t = (tMin + span * i / 5) - tMin;
+    const x = pl + (pw * i) / 5;
+    const m = Math.floor(t / 60);
+    const s = Math.round(t % 60);
+    ctx.fillText(m + ':' + s.toString().padStart(2, '0'), x, pt + ph + 13);
+  }
+
+  // Playhead cursor + dots at current simplified point
+  if (lastSimplified && lastSimplified.length) {
+    const p = lastSimplified[currentIdx];
+    const cx = xOfT(p[5]);
+
+    // Dashed vertical line
+    ctx.strokeStyle = fg;
+    ctx.globalAlpha = 0.55;
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.moveTo(cx, pt); ctx.lineTo(cx, pt + ph); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.globalAlpha = 1;
+
+    // Altitude dot
+    ctx.beginPath();
+    ctx.arc(cx, yAlt(p[2]), 4, 0, Math.PI * 2);
+    ctx.fillStyle = fg;
+    ctx.fill();
+
+    // Speed dot (hollow to distinguish)
+    ctx.beginPath();
+    ctx.arc(cx, ySpd(p[3]), 3.5, 0, Math.PI * 2);
+    ctx.fillStyle = bg;
+    ctx.fill();
+    ctx.strokeStyle = fg;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
+
+  // Legend (top-left of chart area)
+  ctx.font = '10px Inter, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillStyle = fg;
+  ctx.fillRect(pl + 6, pt + 4, 12, 1.6); // alt
+  ctx.fillText('Alt', pl + 22, pt + 10);
+  ctx.fillStyle = fg;
+  // dashed legend line
+  ctx.setLineDash([3, 3]);
+  ctx.beginPath();
+  ctx.moveTo(pl + 58, pt + 5);
+  ctx.lineTo(pl + 70, pt + 5);
+  ctx.strokeStyle = fg;
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillText('Spd', pl + 74, pt + 10);
+}
+
+// ── Render: stats ──
+let lastPolyGzipBytes = null;
+
+function renderStats(original, simplified, encoded, durationMs) {
+  const ratio = (simplified.length / original.length) * 100;
+  document.getElementById('stat-original').textContent = original.length.toLocaleString();
+  document.getElementById('stat-simplified').textContent = simplified.length.toLocaleString();
+  document.getElementById('stat-ratio').textContent = ratio.toFixed(1) + '%';
+
+  document.getElementById('stat-kml-size').textContent = formatBytes(rawKmlBytes) + ' KML';
+  document.getElementById('stat-poly-size').textContent = formatBytes(byteLen(encoded)) + ' polyline';
+
+  const flightSec = original[original.length - 1][5] - original[0][5];
+  document.getElementById('stat-duration').textContent = formatDuration(flightSec);
+
+  lastEncoded = encoded;
+  lastPolyGzipBytes = null;
+  renderSavings();
+  gzipSize(encoded).then(sz => {
+    lastPolyGzipBytes = sz;
+    renderSavings();
+  });
+}
+
+function renderSavings() {
+  if (!lastEncoded || !rawKmlBytes) return;
+  const polyBytes = byteLen(lastEncoded);
+  const factor = rawKmlBytes / polyBytes;
+  const pct = (1 - polyBytes / rawKmlBytes) * 100;
+
+  document.getElementById('stat-factor').textContent = factor.toFixed(factor >= 10 ? 0 : 1) + '× smaller';
+
+  let meta = pct.toFixed(1) + '% size reduction vs raw KML';
+  if (rawKmlGzipBytes != null && lastPolyGzipBytes != null) {
+    const gzFactor = rawKmlGzipBytes / lastPolyGzipBytes;
+    meta += ' · gzipped ' +
+      formatBytes(rawKmlGzipBytes) + ' → ' + formatBytes(lastPolyGzipBytes) +
+      ' (' + gzFactor.toFixed(gzFactor >= 10 ? 0 : 1) + '×)';
+  }
+  document.getElementById('stat-factor-meta').textContent = meta;
+}
+
+function formatDuration(seconds) {
+  if (!isFinite(seconds) || seconds <= 0) return '—';
+  const m = Math.floor(seconds / 60);
+  const s = Math.round(seconds % 60);
+  if (m >= 60) {
+    const h = Math.floor(m / 60);
+    return `${h}h ${m % 60}m`;
+  }
+  return `${m}m ${s.toString().padStart(2, '0')}s`;
+}
+
+// ── Render: encoded text ──
+function renderEncoded(encoded) {
+  const el = document.getElementById('encoded-text');
+  el.textContent = encoded.length > 800 ? encoded.slice(0, 800) + '…' : encoded;
+  el.dataset.full = encoded;
+}
+
+document.getElementById('copy-btn').addEventListener('click', async () => {
+  const full = document.getElementById('encoded-text').dataset.full || '';
+  try {
+    await navigator.clipboard.writeText(full);
+    const btn = document.getElementById('copy-btn');
+    const old = btn.textContent;
+    btn.textContent = 'Copied';
+    setTimeout(() => { btn.textContent = old; }, 1200);
+  } catch {
+    alert('Could not copy to clipboard.');
+  }
+});
+
+// ── Export: simplified points → KML using the library's pointsToKML ──
+document.getElementById('download-kml-btn').addEventListener('click', () => {
+  if (!lastSimplified || !lastSimplified.length) return;
+
+  const eps = sliderToEpsilon(+epsSlider.value);
+  const kml = pointsToKML(lastSimplified, {
+    units: currentUnits,
+    referenceTime: new Date(),
+    name: 'AeroSquash simplified flight',
+    description: 'ε=' + eps + (currentUnits === 'feet' ? 'ft' : 'm') +
+      ', ' + lastSimplified.length + ' points',
+    placemarkName: 'Simplified track',
+  });
+
+  const blob = new Blob([kml], { type: 'application/vnd.google-earth.kml+xml' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'aerosquash-simplified-eps' + eps + '.kml';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+  const btn = document.getElementById('download-kml-btn');
+  const old = btn.textContent;
+  btn.textContent = 'Downloaded';
+  setTimeout(() => { btn.textContent = old; }, 1200);
+});
+
+// ── Playback state ──
+let currentIdx = 0;
+let playing = false;
+let playSpeed = 5;
+let lastFrame = null;
+let accumTime = 0;  // simulated seconds since flight start
+
+function setIndex(idx) {
+  if (!lastSimplified || !lastSimplified.length) return;
+  currentIdx = Math.max(0, Math.min(lastSimplified.length - 1, idx));
+  const p = lastSimplified[currentIdx];
+
+  if (planeMarker) {
+    planeMarker.setLatLng([p[0], p[1]]);
+    planeMarker.setIcon(planeIcon(p[4]));
+  }
+  if (trailLine) {
+    const trail = lastSimplified.slice(0, currentIdx + 1).map(q => [q[0], q[1]]);
+    trailLine.setLatLngs(trail);
+  }
+
+  // HUD
+  document.getElementById('hud-alt').textContent = Math.round(p[2]).toLocaleString();
+  document.getElementById('hud-alt-unit').textContent = currentUnits === 'feet' ? 'ft' : 'm';
+  document.getElementById('hud-spd').textContent = Math.round(p[3]).toString();
+  document.getElementById('hud-crs').textContent = Math.round(p[4]).toString().padStart(3, '0');
+
+  // Compass
+  document.getElementById('compass-needle').style.transform = 'rotate(' + p[4] + 'deg)';
+
+  // Timeline
+  const N = lastSimplified.length;
+  document.getElementById('timeline').value = Math.round((currentIdx / Math.max(1, N - 1)) * 1000);
+
+  const tRel = p[5] - lastSimplified[0][5];
+  const m = Math.floor(tRel / 60);
+  const s = Math.round(tRel % 60);
+  document.getElementById('time-display').textContent = m + ':' + s.toString().padStart(2, '0');
+
+  drawProfile();
+}
+
+function animate(ts) {
+  if (!playing) return;
+  if (lastFrame === null) { lastFrame = ts; requestAnimationFrame(animate); return; }
+  const dt = (ts - lastFrame) / 1000;
+  lastFrame = ts;
+  accumTime += dt * playSpeed;
+
+  const N = lastSimplified.length;
+  const simTime = lastSimplified[0][5] + accumTime;
+  let newIdx = currentIdx;
+  while (newIdx < N - 1 && lastSimplified[newIdx + 1][5] <= simTime) newIdx++;
+  if (newIdx >= N - 1) {
+    playing = false;
+    updatePlayBtn();
+  }
+  setIndex(newIdx);
+  if (playing) requestAnimationFrame(animate);
+}
+
+function togglePlay() {
+  if (!lastSimplified || lastSimplified.length < 2) return;
+  playing = !playing;
+  if (playing) {
+    if (currentIdx >= lastSimplified.length - 1) {
+      currentIdx = 0;
+      accumTime = 0;
+    } else {
+      accumTime = lastSimplified[currentIdx][5] - lastSimplified[0][5];
+    }
+    lastFrame = null;
+    requestAnimationFrame(animate);
+  }
+  updatePlayBtn();
+}
+
+function updatePlayBtn() {
+  const icon = document.getElementById('play-icon');
+  icon.innerHTML = playing
+    ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'
+    : '<polygon points="5,3 19,12 5,21"/>';
+}
+
+document.getElementById('btn-play').addEventListener('click', togglePlay);
+
+document.getElementById('timeline').addEventListener('input', e => {
+  if (!lastSimplified) return;
+  const frac = parseInt(e.target.value, 10) / 1000;
+  const idx = Math.round(frac * (lastSimplified.length - 1));
+  accumTime = lastSimplified[idx][5] - lastSimplified[0][5];
+  setIndex(idx);
+});
+
+document.querySelectorAll('.speed-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    playSpeed = parseInt(btn.dataset.speed, 10);
+  });
+});
+
+// Click / hover on profile to scrub
+const profilePanel = document.getElementById('profile-panel');
+
+function profileFracFromEvent(e) {
+  const rect = canvas.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const inner = canvasW - PROFILE_PAD.left - PROFILE_PAD.right;
+  return Math.max(0, Math.min(1, (x - PROFILE_PAD.left) / inner));
+}
+
+profilePanel.addEventListener('click', e => {
+  if (!lastSimplified) return;
+  const frac = profileFracFromEvent(e);
+  const tMin = lastSimplified[0][5];
+  const tMax = lastSimplified[lastSimplified.length - 1][5];
+  const targetT = tMin + frac * (tMax - tMin);
+  const idx = findIndexByTime(lastSimplified, targetT);
+  accumTime = lastSimplified[idx][5] - lastSimplified[0][5];
+  setIndex(idx);
+});
+
+profilePanel.addEventListener('mousemove', e => {
+  if (playing || !lastSimplified) return;
+  const frac = profileFracFromEvent(e);
+  const tMin = lastSimplified[0][5];
+  const tMax = lastSimplified[lastSimplified.length - 1][5];
+  const targetT = tMin + frac * (tMax - tMin);
+  const idx = findIndexByTime(lastSimplified, targetT);
+  setIndex(idx);
+});
+
+// Keyboard shortcuts
+document.addEventListener('keydown', e => {
+  if (!lastSimplified) return;
+  const tag = (document.activeElement && document.activeElement.tagName) || '';
+  if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+  if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
+  else if (e.code === 'ArrowRight') setIndex(Math.min(lastSimplified.length - 1, currentIdx + 1));
+  else if (e.code === 'ArrowLeft') setIndex(Math.max(0, currentIdx - 1));
+});
+
+// Re-render on resize (canvas + profile)
+let resizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    if (rawPoints) { run(true); map.invalidateSize(); }
+  }, 150);
+});
+})();
+</script>
+</body>
+</html>

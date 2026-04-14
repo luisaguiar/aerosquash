@@ -1,0 +1,11 @@
+{
+  "": {
+    "swift-dependencies": "/Users/luisaguiar/code/aerosquash/swift/.build/index-build/arm64-apple-macosx/debug/RunKinematicDP.build/master.swiftdeps"
+  },
+  "/Users/luisaguiar/code/aerosquash/swift/Examples/RunKinematicDP/main.swift": {
+    "dependencies": "/Users/luisaguiar/code/aerosquash/swift/.build/index-build/arm64-apple-macosx/debug/RunKinematicDP.build/main.d",
+    "object": "/Users/luisaguiar/code/aerosquash/swift/.build/index-build/arm64-apple-macosx/debug/RunKinematicDP.build/main.swift.o",
+    "swiftmodule": "/Users/luisaguiar/code/aerosquash/swift/.build/index-build/arm64-apple-macosx/debug/RunKinematicDP.build/main~partial.swiftmodule",
+    "swift-dependencies": "/Users/luisaguiar/code/aerosquash/swift/.build/index-build/arm64-apple-macosx/debug/RunKinematicDP.build/main.swiftdeps"
+  }
+}

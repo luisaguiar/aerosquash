@@ -1,0 +1,93 @@
+graph TD
+    subgraph aerosquash["📦 aerosquash"]
+        README["📄 README.md"]
+        LICENSE_ROOT["📄 LICENSE"]
+        BENCHMARK["📄 Benchmark.md"]
+        PROJECT_STRUCTURE["📄 project-structure.mermaid"]
+        
+        subgraph root_scripts["🔧 Root Scripts"]
+            playback["playback.py"]
+        end
+        
+        subgraph data_files["📊 Data Files"]
+            flight_kml["flight.kml"]
+            flight_map["flight_map.html"]
+            flight_map_profile["flight_map_with_profile.html"]
+        end
+        
+        subgraph reference["🐍 reference/ (Python Package)"]
+            pyproject["pyproject.toml"]
+            
+            subgraph examples["examples/"]
+                run_kinematic_dp["run_kinematic_dp.py"]
+                run_kml_parser["run_kml_parser.py"]
+            end
+            
+            subgraph src["src/"]
+                subgraph aerosquash_pkg["aerosquash/"]
+                    init["__init__.py"]
+                    compare["compare.py"]
+                    kinematic_dp["kinematic_dp.py"]
+                    kml_parser["kml_parser.py"]
+                    polyline["polyline.py"]
+                end
+            end
+            
+            subgraph tests["tests/"]
+                conftest["conftest.py"]
+                test_6d["test_6d_properties.py"]
+                test_edge["test_edge_cases.py"]
+                test_golden["test_golden_vectors.py"]
+                test_kdp["test_kinematic_dp.py"]
+                test_kml["test_kml_parser.py"]
+                test_polyline["test_polyline_codec.py"]
+                test_props["test_properties.py"]
+                test_tol["test_tolerances.py"]
+                subgraph test_data["data/"]
+                    test_results["test-results.json"]
+                    tiny_flight["tiny_flight.json"]
+                end
+            end
+        end
+        
+        subgraph spec["📋 spec/ (Specification)"]
+            compliance["compliance.md"]
+            format["format.md"]
+            
+            subgraph test_vectors["test_vectors/"]
+                tv_readme["README.md"]
+                flight_pattern["flight_pattern_dataset.py"]
+                eps100m["flight_pattern_eps100m.py"]
+                eps1000m["flight_pattern_eps1000m.py"]
+            end
+        end
+        
+        subgraph shared_tests["🧪 shared-tests/"]
+            roundtrip["roundtrip_golden.py"]
+        end
+        
+        subgraph js["🟨 js/ (JavaScript Port)"]
+            js_empty["(empty - future port)"]
+        end
+        
+        subgraph swift["🍎 swift/ (Swift Port)"]
+            swift_empty["(empty - future port)"]
+        end
+    end
+    
+    %% Relationships
+    run_kinematic_dp --> kinematic_dp
+    run_kml_parser --> kml_parser
+    roundtrip --> kinematic_dp
+    roundtrip --> test_vectors
+    init --> kinematic_dp
+    init --> kml_parser
+    init --> polyline
+    test_golden --> test_vectors
+    
+    style aerosquash fill:#1a1a2e,stroke:#16213e,color:#eee
+    style reference fill:#0f3460,stroke:#16213e,color:#eee
+    style spec fill:#533483,stroke:#16213e,color:#eee
+    style aerosquash_pkg fill:#1e5128,stroke:#16213e,color:#eee
+    style tests fill:#4a1942,stroke:#16213e,color:#eee
+    style shared_tests fill:#2d4a3e,stroke:#16213e,color:#eee

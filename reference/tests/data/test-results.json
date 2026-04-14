@@ -1,0 +1,276 @@
+
+{
+  "summary": {
+    "total_tests": 9,
+    "passed": 8,
+    "failed": 1
+  },
+  "results": [
+    {
+      "test_name": "flight_pattern_dataset_eps10",
+      "epsilon": 10.0,
+      "units": "feet",
+      "original_count": 2466,
+      "simplified_count": 659,
+      "ok": false,
+      "comparison": {
+        "ok": false,
+        "length_match": true,
+        "max_abs_diffs": {
+          "lat": 0.0,
+          "lng": 0.0,
+          "alt": 0.00295276,
+          "speed": 0.0001046,
+          "course": 0.00018331,
+          "time": 2.2e-07
+        },
+        "mismatches": [
+          {
+            "index": 424,
+            "field": "speed",
+            "simplified": 108.61849752541534,
+            "decoded": 108.6186,
+            "diff": 0.00010247458466494663
+          },
+          {
+            "index": 426,
+            "field": "speed",
+            "simplified": 99.79294884508474,
+            "decoded": 99.79305000000001,
+            "diff": 0.00010115491527074028
+          },
+          {
+            "index": 625,
+            "field": "speed",
+            "simplified": 50.15406929844147,
+            "decoded": 50.154169999999915,
+            "diff": 0.00010070155844488227
+          },
+          {
+            "index": 626,
+            "field": "speed",
+            "simplified": 28.208946610402347,
+            "decoded": 28.209049999999916,
+            "diff": 0.00010338959756950317
+          },
+          {
+            "index": 630,
+            "field": "speed",
+            "simplified": 16.620287757826897,
+            "decoded": 16.620389999999915,
+            "diff": 0.0001022421730176859
+          },
+          {
+            "index": 631,
+            "field": "speed",
+            "simplified": 11.16578540493918,
+            "decoded": 11.165889999999916,
+            "diff": 0.00010459506073523528
+          },
+          {
+            "index": 632,
+            "field": "speed",
+            "simplified": 9.834627757236946,
+            "decoded": 9.834729999999915,
+            "diff": 0.0001022427629688849
+          }
+        ],
+        "n_mismatches": 7
+      },
+      "encoded_length": 12647,
+      "encoded_preview": "mnridA|wzurD}}ddA???aKwa@wlfEszvdHyh_vKwwi@DwBbv{@hboeFis~bD\u2026"
+    },
+    {
+      "test_name": "flight_pattern_dataset_eps50",
+      "epsilon": 50.0,
+      "units": "feet",
+      "original_count": 2466,
+      "simplified_count": 267,
+      "ok": true,
+      "comparison": {
+        "ok": true,
+        "length_match": true,
+        "max_abs_diffs": {
+          "lat": 0.0,
+          "lng": 0.0,
+          "alt": 0.00288714,
+          "speed": 6.999e-05,
+          "course": 4.057e-05,
+          "time": 2.2e-07
+        },
+        "mismatches": [],
+        "n_mismatches": 0
+      },
+      "encoded_length": 5674,
+      "encoded_preview": "mnridA|wzurD}}ddA???aKwa@wlfEszvdHyh_vKwwi@DwBbv{@hboeFis~bD\u2026"
+    },
+    {
+      "test_name": "flight_pattern_dataset_eps150",
+      "epsilon": 150.0,
+      "units": "feet",
+      "original_count": 2466,
+      "simplified_count": 166,
+      "ok": true,
+      "comparison": {
+        "ok": true,
+        "length_match": true,
+        "max_abs_diffs": {
+          "lat": 0.0,
+          "lng": 0.0,
+          "alt": 0.00111549,
+          "speed": 4e-05,
+          "course": 4.209e-05,
+          "time": 2.2e-07
+        },
+        "mismatches": [],
+        "n_mismatches": 0
+      },
+      "encoded_length": 3678,
+      "encoded_preview": "mnridA|wzurD}}ddA???aKwa@wlfEszvdHyh_vKwwi@dAqFxfl@prj_Hcnbx\u2026"
+    },
+    {
+      "test_name": "flight_pattern_eps1000m_eps10",
+      "epsilon": 10.0,
+      "units": "feet",
+      "original_count": 49,
+      "simplified_count": 49,
+      "ok": true,
+      "comparison": {
+        "ok": true,
+        "length_match": true,
+        "max_abs_diffs": {
+          "lat": 0.0,
+          "lng": 0.0,
+          "alt": 0.00072178,
+          "speed": 1.326e-05,
+          "course": 2.274e-05,
+          "time": 2.2e-07
+        },
+        "mismatches": [],
+        "n_mismatches": 0
+      },
+      "encoded_length": 1149,
+      "encoded_preview": "mnridA|wzurD}}ddA???|SuvAuhjC{ajc@_gsia@gmkmC~`B__@iqBitr^?g\u2026"
+    },
+    {
+      "test_name": "flight_pattern_eps1000m_eps50",
+      "epsilon": 50.0,
+      "units": "feet",
+      "original_count": 49,
+      "simplified_count": 49,
+      "ok": true,
+      "comparison": {
+        "ok": true,
+        "length_match": true,
+        "max_abs_diffs": {
+          "lat": 0.0,
+          "lng": 0.0,
+          "alt": 0.00072178,
+          "speed": 1.326e-05,
+          "course": 2.274e-05,
+          "time": 2.2e-07
+        },
+        "mismatches": [],
+        "n_mismatches": 0
+      },
+      "encoded_length": 1149,
+      "encoded_preview": "mnridA|wzurD}}ddA???|SuvAuhjC{ajc@_gsia@gmkmC~`B__@iqBitr^?g\u2026"
+    },
+    {
+      "test_name": "flight_pattern_eps1000m_eps150",
+      "epsilon": 150.0,
+      "units": "feet",
+      "original_count": 49,
+      "simplified_count": 49,
+      "ok": true,
+      "comparison": {
+        "ok": true,
+        "length_match": true,
+        "max_abs_diffs": {
+          "lat": 0.0,
+          "lng": 0.0,
+          "alt": 0.00072178,
+          "speed": 1.326e-05,
+          "course": 2.274e-05,
+          "time": 2.2e-07
+        },
+        "mismatches": [],
+        "n_mismatches": 0
+      },
+      "encoded_length": 1149,
+      "encoded_preview": "mnridA|wzurD}}ddA???|SuvAuhjC{ajc@_gsia@gmkmC~`B__@iqBitr^?g\u2026"
+    },
+    {
+      "test_name": "flight_pattern_eps100m_eps10",
+      "epsilon": 10.0,
+      "units": "feet",
+      "original_count": 131,
+      "simplified_count": 131,
+      "ok": true,
+      "comparison": {
+        "ok": true,
+        "length_match": true,
+        "max_abs_diffs": {
+          "lat": 0.0,
+          "lng": 0.0,
+          "alt": 0.0011811,
+          "speed": 3.33e-05,
+          "course": 5.378e-05,
+          "time": 2.2e-07
+        },
+        "mismatches": [],
+        "n_mismatches": 0
+      },
+      "encoded_length": 2940,
+      "encoded_preview": "mnridA|wzurD}}ddA???aKwa@wlfEszvdHyh_vKwwi@nAyDfliArsshF{~wx\u2026"
+    },
+    {
+      "test_name": "flight_pattern_eps100m_eps50",
+      "epsilon": 50.0,
+      "units": "feet",
+      "original_count": 131,
+      "simplified_count": 131,
+      "ok": true,
+      "comparison": {
+        "ok": true,
+        "length_match": true,
+        "max_abs_diffs": {
+          "lat": 0.0,
+          "lng": 0.0,
+          "alt": 0.0011811,
+          "speed": 3.33e-05,
+          "course": 5.378e-05,
+          "time": 2.2e-07
+        },
+        "mismatches": [],
+        "n_mismatches": 0
+      },
+      "encoded_length": 2940,
+      "encoded_preview": "mnridA|wzurD}}ddA???aKwa@wlfEszvdHyh_vKwwi@nAyDfliArsshF{~wx\u2026"
+    },
+    {
+      "test_name": "flight_pattern_eps100m_eps150",
+      "epsilon": 150.0,
+      "units": "feet",
+      "original_count": 131,
+      "simplified_count": 128,
+      "ok": true,
+      "comparison": {
+        "ok": true,
+        "length_match": true,
+        "max_abs_diffs": {
+          "lat": 0.0,
+          "lng": 0.0,
+          "alt": 0.0011811,
+          "speed": 2.23e-05,
+          "course": 5.378e-05,
+          "time": 2.2e-07
+        },
+        "mismatches": [],
+        "n_mismatches": 0
+      },
+      "encoded_length": 2878,
+      "encoded_preview": "mnridA|wzurD}}ddA???aKwa@wlfEszvdHyh_vKwwi@nAyDfliArsshF{~wx\u2026"
+    }
+  ]
+}

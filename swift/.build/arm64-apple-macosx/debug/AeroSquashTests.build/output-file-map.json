@@ -1,0 +1,47 @@
+{
+  "": {
+    "swift-dependencies": "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/master.swiftdeps"
+  },
+  "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/CompareTests.swift": {
+    "dependencies": "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/CompareTests.d",
+    "object": "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/CompareTests.swift.o",
+    "swiftmodule": "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/CompareTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/CompareTests.swiftdeps"
+  },
+  "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/Golden/FlightPatternEps1000.swift": {
+    "dependencies": "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/FlightPatternEps1000.d",
+    "object": "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/FlightPatternEps1000.swift.o",
+    "swiftmodule": "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/FlightPatternEps1000~partial.swiftmodule",
+    "swift-dependencies": "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/FlightPatternEps1000.swiftdeps"
+  },
+  "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/GoldenVectorTests.swift": {
+    "dependencies": "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/GoldenVectorTests.d",
+    "object": "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/GoldenVectorTests.swift.o",
+    "swiftmodule": "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/GoldenVectorTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/GoldenVectorTests.swiftdeps"
+  },
+  "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/KMLParserTests.swift": {
+    "dependencies": "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/KMLParserTests.d",
+    "object": "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/KMLParserTests.swift.o",
+    "swiftmodule": "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/KMLParserTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/KMLParserTests.swiftdeps"
+  },
+  "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/KinematicDPTests.swift": {
+    "dependencies": "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/KinematicDPTests.d",
+    "object": "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/KinematicDPTests.swift.o",
+    "swiftmodule": "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/KinematicDPTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/KinematicDPTests.swiftdeps"
+  },
+  "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/PolylineTests.swift": {
+    "dependencies": "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/PolylineTests.d",
+    "object": "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/PolylineTests.swift.o",
+    "swiftmodule": "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/PolylineTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/PolylineTests.swiftdeps"
+  },
+  "/Users/luisaguiar/code/aerosquash/swift/Tests/AeroSquashTests/PropertyTests.swift": {
+    "dependencies": "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/PropertyTests.d",
+    "object": "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/PropertyTests.swift.o",
+    "swiftmodule": "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/PropertyTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/luisaguiar/code/aerosquash/swift/.build/arm64-apple-macosx/debug/AeroSquashTests.build/PropertyTests.swiftdeps"
+  }
+}

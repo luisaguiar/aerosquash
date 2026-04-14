@@ -1,0 +1,48 @@
+{
+  "name": "aerosquash-js",
+  "version": "0.1.0",
+  "description": "JavaScript port of AeroSquash: Kinematic-aware flight trajectory compression for aviation.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist/**/*",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "build:browser": "esbuild src/index.ts --bundle --format=iife --global-name=AeroSquash --target=es2020 --outfile=../demo/aerosquash.js",
+    "test": "jest",
+    "prepublishOnly": "npm run build"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node"
+  },
+  "keywords": [
+    "aviation",
+    "trajectory",
+    "compression",
+    "kinematic",
+    "polyline",
+    "Douglas-Peucker"
+  ],
+  "author": "Your Name <your@email.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/luisaguiar/aerosquash.git"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "@xmldom/xmldom": "^0.8.10"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^25.6.0",
+    "esbuild": "^0.28.0",
+    "jest": "^30.2.0",
+    "ts-jest": "^29.4.6",
+    "typescript": "^5.9.3"
+  }
+}
